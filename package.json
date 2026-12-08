@@ -72,7 +72,7 @@
     "@maskito/core": "^5.2.2",
     "@maskito/kit": "^5.2.2",
     "@maskito/react": "^5.2.2",
-    "@playwright/test": "^1.60.0",
+    "@playwright/test": "^1.65.2",
     "@rollup/plugin-commonjs": "^29.0.3",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-terser": "^1.0.0",
