@@ -186,6 +186,28 @@ describe('SearchSelect', () => {
   });
 
   describe('Opening and closing', () => {
+    test('should focus select without opening menu or native picker when label is clicked', async () => {
+      const user = userEvent.setup();
+      const handleClick = jest.fn();
+
+      render(
+        <>
+          <label htmlFor="test-select">Select label</label>
+          <SelectComponent id="test-select" onClick={handleClick} />
+        </>,
+      );
+
+      await user.click(screen.getByText('Select label'));
+
+      const selectElem = screen.getByRole('combobox') as HTMLSelectElement;
+      const clickEvent = handleClick.mock.calls[0][0] as React.MouseEvent<HTMLSelectElement>;
+
+      expect(selectElem).toHaveFocus();
+      expect(handleClick).toHaveBeenCalledTimes(1);
+      expect(clickEvent.defaultPrevented).toBe(true);
+      expect(document.getElementsByClassName('dropdown-container')).toHaveLength(0);
+    });
+
     test('should open menu on press whitespace after select is focused', async () => {
       const user = userEvent.setup();
       render(<SelectComponent />);

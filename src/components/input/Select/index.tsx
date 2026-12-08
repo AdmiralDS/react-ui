@@ -769,6 +769,13 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       if (!passClick) handleSearchPanelToggle();
     };
 
+    const handleNativeControlClick = (e: React.MouseEvent<HTMLSelectElement>) => {
+      props.onClick?.(e);
+      e.preventDefault();
+      e.stopPropagation();
+      e.currentTarget.focus();
+    };
+
     const handleClickOutside = (e: Event) => {
       if (e.target && containerRef.current?.contains(e.target as Node)) {
         return;
@@ -883,6 +890,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           options={constantOptions}
           active={activeItem}
           {...props}
+          onClick={handleNativeControlClick}
           onChange={handleNativeControlChange}
         />
         <BorderedDiv />
