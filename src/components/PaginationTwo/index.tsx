@@ -8,7 +8,7 @@ import { TextInput } from '#src/components/input/TextInput';
 import { Button as SecondaryButton } from '#src/components/Button';
 
 import { Ellipsis, PaginationItem } from '#src/components/PaginationTwo/Items';
-import { getListOfPages, range } from '#src/components/PaginationTwo/utils';
+import { findNextPage, findPreviousPage, getListOfPages } from '#src/components/PaginationTwo/utils';
 
 export type PaginationTwoDimension = 'm' | 's';
 
@@ -110,26 +110,21 @@ export const PaginationTwo: React.FC<PaginationTwoProps> = ({
 
   const [inputValue, setInputValue] = useState('');
   const itemList = getListOfPages(page, count, hidePrevButton, hideNextButton, siblingCount, boundaryCount);
-
-  // возвращаем предыдущую страницу из числа не задизейбленных;
-  const getPreviousPage = () =>
-    range(1, page - 1)
-      .filter((item) => disabledPages.indexOf(item) === -1)
-      .reverse()[0] || 1;
-  // возвращаем следующую страницу из числа не задизейбленных;
-  const getNextPage = () => range(page + 1, count).filter((item) => disabledPages.indexOf(item) === -1)[0] || count;
+  const disabledPagesSet = new Set(disabledPages);
+  const previousPage = findPreviousPage(page, disabledPagesSet);
+  const nextPage = findNextPage(page, count, disabledPagesSet);
 
   // дизейблим кнопку Next, если текущая страница последняя или впереди неё все страницы задизейблены
-  const disableNextBtn = page >= count || range(page + 1, count).every((item) => disabledPages.indexOf(item) > -1);
+  const disableNextBtn = nextPage === undefined;
   // дизейблим кнопку Previous, если текущая страница первая или позади неё все страницы задизейблены
-  const disablePreviousBtn = page <= 1 || range(1, page - 1).every((item) => disabledPages.indexOf(item) > -1);
+  const disablePreviousBtn = previousPage === undefined;
 
   const buttonPage = (type: string) => {
     switch (type) {
       case 'previous':
-        return getPreviousPage();
+        return previousPage ?? null;
       case 'next':
-        return getNextPage();
+        return nextPage ?? null;
       default:
         return null;
     }
@@ -152,7 +147,7 @@ export const PaginationTwo: React.FC<PaginationTwoProps> = ({
           type: 'page',
           page: item,
           selected: item === page,
-          disabled: disabledPages.indexOf(item) > -1,
+          disabled: disabledPagesSet.has(item),
         }
       : {
           onClick: (event: any) => {
@@ -169,7 +164,7 @@ export const PaginationTwo: React.FC<PaginationTwoProps> = ({
     const parsed = parseInt(value, 10);
     setInputValue('');
 
-    if (isNaN(parsed) || disabledPages.indexOf(parsed) > -1) {
+    if (isNaN(parsed) || disabledPagesSet.has(parsed)) {
       return;
     } else {
       if (parsed !== page) {
@@ -188,7 +183,11 @@ export const PaginationTwo: React.FC<PaginationTwoProps> = ({
   const handleInputBlur = (event: React.FocusEvent<HTMLInputElement>) =>
     onInputSubmit(event, event.currentTarget.value);
 
-  const handleBtnClick = (event: React.MouseEvent<HTMLButtonElement>) => onChange?.(event, getNextPage());
+  const handleBtnClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (nextPage !== undefined) {
+      onChange?.(event, nextPage);
+    }
+  };
 
   return (
     <Wrapper $mobile={mobile} {...props}>
