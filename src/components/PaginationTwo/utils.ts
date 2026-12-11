@@ -47,7 +47,7 @@ export const getListOfPages = (
     ...startPages,
 
     ...(siblingsStart > boundaryCount + 2
-      ? ['ellipsis']
+      ? ['start-ellipsis']
       : boundaryCount + 1 < count - boundaryCount
         ? [boundaryCount + 1]
         : []),
@@ -55,7 +55,7 @@ export const getListOfPages = (
     ...range(siblingsStart, siblingsEnd),
 
     ...(siblingsEnd < count - boundaryCount - 1
-      ? ['ellipsis']
+      ? ['end-ellipsis']
       : count - boundaryCount > boundaryCount
         ? [count - boundaryCount]
         : []),

@@ -3,7 +3,6 @@ import styled, { useTheme } from 'styled-components';
 
 import { LIGHT_THEME } from '#src/components/themes';
 import { typography } from '#src/components/Typography';
-import { uid } from '#src/components/common/uid';
 import { TextInput } from '#src/components/input/TextInput';
 import { Button as SecondaryButton } from '#src/components/Button';
 
@@ -198,13 +197,13 @@ export const PaginationTwo: React.FC<PaginationTwoProps> = ({
       )}
       <PagesWrapper>
         {items.map(({ type, selected, disabled, page, onClick }) => {
-          const id = uid();
-          return type === 'ellipsis' ? (
-            <li key={id}>
+          const key = type === 'page' ? `page-${page}` : type;
+          return type === 'start-ellipsis' || type === 'end-ellipsis' ? (
+            <li key={key}>
               <Ellipsis dimension={dimension} />
             </li>
           ) : (
-            <li key={id}>
+            <li key={key}>
               <PaginationItem
                 dimension={dimension}
                 type={type}
