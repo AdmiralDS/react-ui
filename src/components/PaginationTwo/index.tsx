@@ -163,13 +163,17 @@ export const PaginationTwo: React.FC<PaginationTwoProps> = ({
     const parsed = parseInt(value, 10);
     setInputValue('');
 
-    if (isNaN(parsed) || disabledPagesSet.has(parsed)) {
+    if (isNaN(parsed)) {
       return;
-    } else {
-      if (parsed !== page) {
-        const newValue = parsed > count ? count : parsed < 1 ? 1 : parsed;
-        onChange?.(event, newValue);
-      }
+    }
+
+    const newValue = parsed > count ? count : parsed < 1 ? 1 : parsed;
+    if (disabledPagesSet.has(newValue)) {
+      return;
+    }
+
+    if (newValue !== page) {
+      onChange?.(event, newValue);
     }
   };
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => setInputValue(event.currentTarget.value);
