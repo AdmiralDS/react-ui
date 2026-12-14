@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [8.70.0](https://github.com/AdmiralDS/react-ui/compare/v8.69.0...v8.70.0) (2026-12-14)
+
+
+### Features
+
+* **Tree:** add chevron button props config ([8387678](https://github.com/AdmiralDS/react-ui/commit/8387678c4381648c8504addc999655e944406b5d))
+
+
+### Bug Fixes
+
+* **PaginationTwo:** [#2199](https://github.com/AdmiralDS/react-ui/issues/2199) optimize navigation for large page counts ([f4ca320](https://github.com/AdmiralDS/react-ui/commit/f4ca32041de2241a9ce3dbad48bae0f6c8476441))
+* **PaginationTwo:** prevent navigation to disabled pages from input ([df93bed](https://github.com/AdmiralDS/react-ui/commit/df93bed539cae4d9dc1d8ad2a11c691e251321f1))
+* **Select:** prevent native picker on label click ([5843efb](https://github.com/AdmiralDS/react-ui/commit/5843efb81be557294d5a98c4e8c1b9caee67efce))
+
 ## [8.69.0](https://github.com/AdmiralDS/react-ui/compare/v8.68.0...v8.69.0) (2026-10-06)
 
 
