@@ -3,6 +3,24 @@ export const range = (start: number, end: number) => {
   return Array.from({ length }, (_, i) => start + i);
 };
 
+export const findPreviousPage = (page: number, disabledPages: ReadonlySet<number>): number | undefined => {
+  for (let previousPage = page - 1; previousPage >= 1; previousPage--) {
+    if (!disabledPages.has(previousPage)) {
+      return previousPage;
+    }
+  }
+  return undefined;
+};
+
+export const findNextPage = (page: number, count: number, disabledPages: ReadonlySet<number>): number | undefined => {
+  for (let nextPage = page + 1; nextPage <= count; nextPage++) {
+    if (!disabledPages.has(nextPage)) {
+      return nextPage;
+    }
+  }
+  return undefined;
+};
+
 export const getListOfPages = (
   page: number,
   count: number,
@@ -29,7 +47,7 @@ export const getListOfPages = (
     ...startPages,
 
     ...(siblingsStart > boundaryCount + 2
-      ? ['ellipsis']
+      ? ['start-ellipsis']
       : boundaryCount + 1 < count - boundaryCount
         ? [boundaryCount + 1]
         : []),
@@ -37,7 +55,7 @@ export const getListOfPages = (
     ...range(siblingsStart, siblingsEnd),
 
     ...(siblingsEnd < count - boundaryCount - 1
-      ? ['ellipsis']
+      ? ['end-ellipsis']
       : count - boundaryCount > boundaryCount
         ? [count - boundaryCount]
         : []),
