@@ -8,12 +8,13 @@ import type {
   SVGProps,
 } from 'react';
 import { useRef, useState } from 'react';
-import styled, { css } from 'styled-components';
+import styled, { css, type DataAttributes } from 'styled-components';
 
 import { typography } from '#src/components/Typography';
 import { CheckboxField } from '#src/components/form';
 import { ReactComponent as ChevronRightOutline } from '@admiral-ds/icons/build/system/ChevronRightOutline.svg';
 import { IconPlacement } from '#src/components/IconPlacement';
+import type { IconPlacementProps } from '#src/components/IconPlacement';
 
 export interface TreeNodeRenderOptionProps {
   /** Размер компонента */
@@ -72,7 +73,11 @@ export interface NodeProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChang
   onChange?: (value: boolean) => void;
 }
 
-export interface TreeNodeProps extends NodeProps, TreeNodeRenderOptionProps {}
+export interface TreeNodeProps extends NodeProps, TreeNodeRenderOptionProps {
+  /** Конфиг функция пропсов для кнопки раскрытия узла. На вход получает начальный набор пропсов, на
+   * выход должна отдавать объект с пропсами, которые будут внедряться после оригинальных пропсов. */
+  chevronButtonPropsConfig?: (props: IconPlacementProps) => Partial<IconPlacementProps> & DataAttributes;
+}
 
 const Chevron = styled(ChevronRightOutline)<{ $isOpened?: boolean }>`
   transition: all 0.3s;
@@ -158,6 +163,7 @@ export const TreeNode = ({
   onHover,
   onClick,
   onToggleExpand,
+  chevronButtonPropsConfig = () => ({}),
   children,
   className,
   style,
@@ -200,6 +206,14 @@ export const TreeNode = ({
     onChange?.(e.target.checked);
   };
 
+  const chevronButtonProps: IconPlacementProps = {
+    dimension: dimension === 'm' ? 'lBig' : 'mBig',
+    highlightFocus: false,
+    onClick: onToggleExpand,
+    onMouseMove: handleChevronMouseMove,
+    onMouseLeave: handleChevronMouseLeave,
+  };
+
   return (
     <RowWrapper
       ref={rowRef}
@@ -215,14 +229,7 @@ export const TreeNode = ({
       disabled={disabled}
     >
       {hasChildren && (
-        <StyledIconPlacement
-          ref={chevronRef}
-          dimension={dimension === 'm' ? 'lBig' : 'mBig'}
-          highlightFocus={false}
-          onClick={onToggleExpand}
-          onMouseMove={handleChevronMouseMove}
-          onMouseLeave={handleChevronMouseLeave}
-        >
+        <StyledIconPlacement ref={chevronRef} {...chevronButtonProps} {...chevronButtonPropsConfig(chevronButtonProps)}>
           <Chevron $isOpened={expanded} aria-hidden />
         </StyledIconPlacement>
       )}
